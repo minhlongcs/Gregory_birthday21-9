@@ -1,0 +1,128 @@
+/* style.css */
+
+/* Reset & base style */
+body {
+    margin: 0;
+    font-family: 'Fredoka One', cursive, Arial, sans-serif;
+    background: linear-gradient(135deg, #87CEFA, #FFD700);
+    text-align: center;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* Main card container */
+#card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2; /* Keeps text above canvas */
+}
+
+/* Greeting text */
+#greeting {
+    font-size: 3rem;
+    color: #2c3e50;
+    text-shadow: 2px 2px #fff;
+    margin-bottom: 20px;
+}
+
+/* Gallery style */
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+#gallery img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+#gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Button */
+#button-container {
+    margin: 30px 0;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    background-color: #ff6f61;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #ff3b2e;
+    transform: translateY(-3px);
+}
+
+/* Surprise message */
+#surprise-message {
+    margin-top: 30px;
+    font-size: 2rem;
+    color: #1E90FF;
+    text-shadow: 1px 1px #fff;
+    z-index: 3;
+}
+
+/* Confetti/Balloons canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Clicks pass through */
+    z-index: 1;
+}
+/* Slideshow container */
+#slideshow {
+    position: relative;
+    max-width: 900px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+/* Each slide (group of 2–3 images) */
+.slide {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    justify-content: center;
+}
+
+.slide.active {
+    display: grid;
+}
+
+/* Images inside slide */
+.slide img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.slide img:hover {
+    transform: scale(1.05);
+}
